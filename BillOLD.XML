@@ -1,0 +1,61 @@
+<BillDocument>
+    <SummaryPage>
+        <Page>Summary Page</Page>
+        <PageNo>1of2</PageNo>
+        <BillNumber>12345</BillNumber>
+        <StartDate>01-May-2026</StartDate>
+        <EndDate>31-May-2026</EndDate>
+        <BillDate>02-Jun-2026</BillDate>
+
+        <CustomerDetails>
+            <FirstName>Anu</FirstName>
+            <SecondName>Sadasivan</SecondName>
+
+            <Address>
+                <AddressLine1>Villa22-Phase1, CelebrityPrideAccess</AddressLine1>
+                <AddressLine2>Arenuru,South Medahalli, Bangalore</AddressLine2>
+                <Pincode>520107</Pincode>
+                <State>Karantaka</State>
+                <Circle>Karanataka</Circle>
+            </Address>
+
+            <Contact>
+                <MobileNo>7760504559</MobileNo>
+                <Email>anussivan@gmail.com</Email>
+            </Contact>
+        </CustomerDetails>
+
+        <BillDetails>
+            <PreviousBillAmount>390.00</PreviousBillAmount>
+            <RentalCharges>110.00</RentalCharges>
+            <OnetimeCharges>52.00</OnetimeCharges>
+            <UsageCharges>55.00</UsageCharges>
+            <Discounts>5.50</Discounts>
+            <DeviceInstallements>110</DeviceInstallements>
+            <PaymentsAndCredits>390.00</PaymentsAndCredits>
+            <Adjustments>15.00</Adjustments>
+            <TotalAmountDue>214.50</TotalAmountDue>
+        </BillDetails>
+    </SummaryPage>
+
+    <CallDetailsPage>
+        <Page>CallDetails</Page>
+        <PageNo>2of2</PageNo>
+
+        <CallDetailsList>
+            <Call>
+                <CalledNumber>7760504558</CalledNumber>
+                <DateTime>2026-05-17:12:01:22</DateTime>
+                <Duration>00:05:12</Duration>
+                <ChargeAmount>25.00</ChargeAmount>
+            </Call>
+
+            <Call>
+                <CalledNumber>7760504557</CalledNumber>
+                <DateTime>2026-05-27:22:01:22</DateTime>
+                <Duration>00:08:02</Duration>
+                <ChargeAmount>30.00</ChargeAmount>
+            </Call>
+        </CallDetailsList>
+    </CallDetailsPage>
+</BillDocument>

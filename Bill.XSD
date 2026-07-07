@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Root عنصر -->
+    <xs:element name="BillDocument">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="SummaryPage" type="SummaryPageType"/>
+                <xs:element name="CallDetailsPage" type="CallDetailsPageType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Summary Page -->
+    <xs:complexType name="SummaryPageType">
+        <xs:sequence>
+            <xs:element name="Page" type="xs:string"/>
+            <xs:element name="PageNo" type="xs:string"/>
+            <xs:element name="BillNumber" type="xs:string"/>
+            <xs:element name="BillPeriod" type="xs:string" minOccurs="0"/>
+            <xs:element name="StartDate" type="xs:string"/>
+            <xs:element name="EndDate" type="xs:string"/>
+            <xs:element name="BillDate" type="xs:string"/>
+
+            <xs:element name="CustomerDetails" type="CustomerDetailsType"/>
+            <xs:element name="BillDetails" type="BillDetailsType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Customer Details -->
+    <xs:complexType name="CustomerDetailsType">
+        <xs:sequence>
+            <xs:element name="Name" type="xs:string" minOccurs="0"/>
+            <xs:element name="FirstName" type="xs:string"/>
+            <xs:element name="SecondName" type="xs:string"/>
+
+            <xs:element name="Address" type="AddressType"/>
+            <xs:element name="Contact" type="ContactType"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Address -->
+    <xs:complexType name="AddressType">
+        <xs:sequence>
+            <xs:element name="AddressLine1" type="xs:string"/>
+            <xs:element name="AddressLine2" type="xs:string"/>
+            <xs:element name="AddressLine3" type="xs:string" minOccurs="0"/>
+            <xs:element name="Pincode" type="xs:string"/>
+            <xs:element name="State" type="xs:string"/>
+            <xs:element name="Circle" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Contact -->
+    <xs:complexType name="ContactType">
+        <xs:sequence>
+            <xs:element name="MobileNo" type="xs:string"/>
+            <xs:element name="Email" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Bill Details -->
+    <xs:complexType name="BillDetailsType">
+        <xs:sequence>
+            <xs:element name="PreviousBillAmount" type="xs:decimal"/>
+            <xs:element name="RentalCharges" type="xs:decimal"/>
+            <xs:element name="OnetimeCharges" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="UsageCharges" type="xs:decimal"/>
+            <xs:element name="Discounts" type="xs:decimal"/>
+            <xs:element name="DeviceInstallements" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="PaymentsAndCredits" type="xs:decimal"/>
+            <xs:element name="Adjustments" type="xs:decimal" minOccurs="0"/>
+            <xs:element name="TotalAmountDue" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Call Details Page -->
+    <xs:complexType name="CallDetailsPageType">
+        <xs:sequence>
+            <xs:element name="Page" type="xs:string"/>
+            <xs:element name="PageNo" type="xs:string"/>
+
+            <!-- Optional list of calls -->
+            <xs:element name="CallDetailsList" type="CallDetailsListType" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Call Details List (0 to 45 calls per page) -->
+    <xs:complexType name="CallDetailsListType">
+        <xs:sequence>
+            <xs:element name="Call" type="CallType" minOccurs="0" maxOccurs="45"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Single Call -->
+    <xs:complexType name="CallType">
+        <xs:sequence>
+            <xs:element name="CalledNumber" type="xs:string"/>
+            <xs:element name="DateTime" type="xs:string"/>
+            <xs:element name="Duration" type="xs:string"/>
+            <xs:element name="ChargeAmount" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
